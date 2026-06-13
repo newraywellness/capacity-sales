@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Capacity Method Library · New Ray Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Sacramento&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#181410; --bg2:#211B15; --surface:#2A2219; --surface2:#352B20;
+    --border:rgba(217,199,172,0.14); --cream:#F2EADD; --creamd:#D9C7AC; --taupe:#A8987F;
+    --terra:#D08560; --terrad:#B56A47; --red:#DC6F5E; --yellow:#E3AC5E; --green:#94AC6E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--cream);font-family:'Nunito Sans',sans-serif;line-height:1.6;overflow-x:hidden;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  a{color:inherit;text-decoration:none;}
+  .script{font-family:'Pinyon Script',cursive;}
+  .serif{font-family:'Cormorant Garamond',serif;}
+  .quote{font-family:'Sacramento',cursive;}
+  .accent{color:var(--terra);}
+
+  /* sticky bar */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(24,20,16,0.85);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;}
+  .bar .logo{font-family:'Pinyon Script',cursive;font-size:26px;}
+  .btn{display:inline-block;background:var(--terra);color:#1a140f;font-weight:700;padding:12px 20px;border-radius:12px;font-size:14px;transition:transform .15s, background .2s;border:none;cursor:pointer;}
+  .btn:hover{background:var(--terrad);transform:translateY(-1px);}
+  .btn-lg{padding:17px 28px;font-size:16px;width:100%;text-align:center;}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:70px 0 60px;}
+  .glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:120%;height:420px;background:radial-gradient(60% 60% at 50% 0%, rgba(208,133,96,0.20), transparent 70%);pointer-events:none;z-index:0;}
+  .hero>*{position:relative;z-index:1;}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--taupe);margin-bottom:22px;}
+  h1.hero-h{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,7vw,56px);line-height:1.1;margin-bottom:20px;}
+  .hero-sub{font-size:17px;color:var(--creamd);max-width:520px;margin:0 auto 30px;}
+  .hero-note{font-size:13px;color:var(--taupe);margin-top:18px;}
+
+  section{padding:56px 0;}
+  .label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--taupe);text-align:center;margin-bottom:10px;}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.15;text-align:center;margin-bottom:34px;}
+  h2 em{font-style:italic;color:var(--terra);}
+
+  /* callout list */
+  .callout{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 8px;}
+  .callout-item{display:flex;gap:16px;padding:18px 18px;border-bottom:0.5px solid var(--border);}
+  .callout-item:last-child{border-bottom:none;}
+  .callout-num{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--terra);font-weight:600;min-width:24px;}
+  .callout-text{font-size:16px;color:var(--cream);}
+  .callout-close{text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,4vw,30px);line-height:1.3;margin-top:32px;color:var(--cream);}
+  .callout-close em{color:var(--terra);font-style:italic;}
+
+  /* before after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:560px){.ba{grid-template-columns:1fr;}}
+  .ba-col{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px 20px;}
+  .ba-col.after{border-color:rgba(148,172,110,0.35);background:rgba(148,172,110,0.06);}
+  .ba-h{font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;font-weight:700;}
+  .ba-col .ba-h{color:var(--taupe);}
+  .ba-col.after .ba-h{color:var(--green);}
+  .ba-li{display:flex;gap:10px;font-size:14.5px;color:var(--creamd);padding:8px 0;}
+  .ba-li span{flex-shrink:0;}
+
+  /* value stack */
+  .stack-item{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 18px;margin-bottom:12px;}
+  .stack-ic{width:42px;height:42px;border-radius:11px;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--terra);font-size:17px;flex-shrink:0;}
+  .stack-body{flex:1;}
+  .stack-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);}
+  .stack-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin:2px 0 3px;}
+  .stack-desc{font-size:14px;color:var(--creamd);}
+  .stack-val{font-size:13px;color:var(--taupe);white-space:nowrap;font-weight:600;}
+
+  .total{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px 24px;margin-top:8px;text-align:center;}
+  .total-row{display:flex;justify-content:space-between;font-size:14px;color:var(--creamd);padding:7px 0;border-bottom:0.5px solid var(--border);}
+  .total-row:last-of-type{border-bottom:none;}
+  .total-big{margin-top:18px;}
+  .strike{color:var(--taupe);text-decoration:line-through;font-size:20px;}
+  .price{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:700;color:var(--terra);line-height:1;}
+  .price-note{font-size:13px;color:var(--taupe);margin:8px 0 20px;}
+
+  /* is/isnt */
+  .ii{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:560px){.ii{grid-template-columns:1fr;}}
+  .ii-col{border-radius:18px;padding:22px 20px;border:1px solid var(--border);background:var(--surface);}
+  .ii-li{display:flex;gap:10px;font-size:14.5px;padding:8px 0;color:var(--creamd);}
+
+  /* framework days */
+  .day{display:flex;gap:16px;padding:18px 0;border-bottom:0.5px solid var(--border);}
+  .day:last-child{border-bottom:none;}
+  .day-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .day-t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
+  .day-d{font-size:14px;color:var(--creamd);margin-top:2px;}
+
+  /* about */
+  .about{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:34px 26px;text-align:center;}
+  .ava{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--terra),var(--terrad));display:flex;align-items:center;justify-content:center;font-family:'Pinyon Script',cursive;font-size:42px;color:#1a140f;}
+
+  /* faq */
+  .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:10px;}
+  .faq-q{font-weight:700;font-size:15px;margin-bottom:6px;}
+  .faq-a{font-size:14px;color:var(--creamd);}
+
+  .final{text-align:center;padding:64px 0 30px;}
+  .final h2{margin-bottom:10px;}
+  .final .quote{font-size:30px;color:var(--terra);margin:6px 0 26px;}
+
+  footer{border-top:0.5px solid var(--border);padding:28px 0;text-align:center;color:var(--taupe);font-size:12px;}
+  .trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--taupe);margin-top:16px;}
+  .trust span{background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:5px 12px;}
+</style>
+</head>
+<body>
+
+<!-- EDIT THIS: your Shopify checkout link is set on every button below as href -->
+
+<div class="bar"><div class="wrap">
+  <span class="logo">New Ray</span>
+  <a class="btn" href="https://new-ray-wellness.myshopify.com/products/the-capacity-method-library">Unlock the Library</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="glow"></div>
+  <div class="eyebrow">The Capacity Method · by a nurse &amp; mom</div>
+  <h1 class="hero-h">Stop running your hardest days on an <em class="accent">empty tank.</em></h1>
+  <p class="hero-sub">A complete, gentle system for the overwhelmed woman who gives everyone else permission to rest — and never herself.</p>
+  <a class="btn btn-lg" href="https://new-ray-wellness.myshopify.com/products/the-capacity-method-library" style="max-width:320px;">See everything you get →</a>
+  <p class="hero-note">Instant access · created by Vanessa Parkin, RN</p>
+</div></header>
+
+<!-- CALLOUT -->
+<section><div class="wrap">
+  <p class="label">Read this slowly. Be honest.</p>
+  <div class="callout">
+    <div class="callout-item"><div class="callout-num">01</div><div class="callout-text">You give everyone else permission to rest — and never yourself.</div></div>
+    <div class="callout-item"><div class="callout-num">02</div><div class="callout-text">You wake up already exhausted, and still expect a full day out of an empty tank.</div></div>
+    <div class="callout-item"><div class="callout-num">03</div><div class="callout-text">You call it a discipline problem. Your body would call it depletion.</div></div>
+    <div class="callout-item"><div class="callout-num">04</div><div class="callout-text">You measure your hardest days against your best ones — then feel like you're failing.</div></div>
+    <div class="callout-item"><div class="callout-num">05</div><div class="callout-text">You're holding everyone together while quietly running on nothing.</div></div>
+  </div>
+  <p class="callout-close">You're not failing. You've just been expecting <em>100% of yourself on a 20% day.</em></p>
+</div></section>
+
+<!-- TRANSFORMATION -->
+<section style="background:var(--bg2);"><div class="wrap">
+  <p class="label">The shift</p>
+  <h2>You won't recognize how you treat yourself <em>on the other side of this.</em></h2>
+  <div class="ba">
+    <div class="ba-col">
+      <div class="ba-h">Before</div>
+      <div class="ba-li"><span>—</span>Waking up already behind and already drained.</div>
+      <div class="ba-li"><span>—</span>Treating every low day as proof something's wrong with you.</div>
+      <div class="ba-li"><span>—</span>One impossible to-do list, no matter how little you have to give.</div>
+      <div class="ba-li"><span>—</span>Pushing through, crashing, and starting tomorrow worse.</div>
+      <div class="ba-li"><span>—</span>Running on empty and blaming yourself for it.</div>
+    </div>
+    <div class="ba-col after">
+      <div class="ba-h">After</div>
+      <div class="ba-li"><span class="accent">›</span>Knowing your capacity each morning — and planning to match it.</div>
+      <div class="ba-li"><span class="accent">›</span>Treating a low day as information, not failure.</div>
+      <div class="ba-li"><span class="accent">›</span>A to-do list that fits the tank you're actually running on.</div>
+      <div class="ba-li"><span class="accent">›</span>Stabilizing instead of spiraling — so tomorrow starts better.</div>
+      <div class="ba-li"><span class="accent">›</span>Finally as kind to yourself as you are to everyone else.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- VALUE STACK -->
+<section><div class="wrap">
+  <p class="label">Everything inside</p>
+  <h2>Six pieces. <em>One complete system.</em></h2>
+
+  <div class="stack-item"><div class="stack-ic">❶</div><div class="stack-body"><div class="stack-kicker">Core Framework</div><div class="stack-title">The Capacity Assessment</div><div class="stack-desc">Find your real capacity today — and what you can fairly expect of yourself.</div></div><div class="stack-val">$19</div></div>
+  <div class="stack-item"><div class="stack-ic">❷</div><div class="stack-body"><div class="stack-kicker">Core Framework</div><div class="stack-title">Red Day Protocol</div><div class="stack-desc">Exactly what to do on your lowest days — meals, scripts, the one-thing rule.</div></div><div class="stack-val">$19</div></div>
+  <div class="stack-item"><div class="stack-ic">❸</div><div class="stack-body"><div class="stack-kicker">Core Framework</div><div class="stack-title">Capacity Rebuild Plan</div><div class="stack-desc">Restore your energy over time — without pressure, shame, or burnout.</div></div><div class="stack-val">$19</div></div>
+  <div class="stack-item"><div class="stack-ic">❹</div><div class="stack-body"><div class="stack-kicker">Core Framework</div><div class="stack-title">Yellow Day Protocol</div><div class="stack-desc">Make steady progress on the in-between days without wrecking tomorrow.</div></div><div class="stack-val">$19</div></div>
+  <div class="stack-item"><div class="stack-ic">↻</div><div class="stack-body"><div class="stack-kicker">Implementation Program</div><div class="stack-title">The 28-Day Capacity Reset</div><div class="stack-desc">A simple daily system to rebuild energy, boundaries &amp; self-trust — one small step a day.</div></div><div class="stack-val">$39</div></div>
+  <div class="stack-item"><div class="stack-ic">✦</div><div class="stack-body"><div class="stack-kicker">The App</div><div class="stack-title">Daily Check-In &amp; Capacity Trends</div><div class="stack-desc">Your private daily check-in, Red/Yellow/Green protocols, and your capacity over time.</div></div><div class="stack-val">$30</div></div>
+
+  <div class="total">
+    <div class="total-row"><span>The 4 Capacity Method guides</span><span>$76</span></div>
+    <div class="total-row"><span>The 28-Day Capacity Reset</span><span>$39</span></div>
+    <div class="total-row"><span>The Capacity Method app access</span><span>$30</span></div>
+    <div class="total-big">
+      <div class="strike">Total value $145</div>
+      <div class="price">$47</div>
+      <div class="price-note">One-time · yours for good · founding price</div>
+      <a class="btn btn-lg" href="https://new-ray-wellness.myshopify.com/products/the-capacity-method-library">Unlock the Library · $47</a>
+      <div class="trust"><span>Instant access</span><span>14-day refund</span><span>Yours forever</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- IS / ISNT -->
+<section style="background:var(--bg2);"><div class="wrap">
+  <p class="label">Let's be clear</p>
+  <h2>What this is. <em>What it isn't.</em></h2>
+  <div class="ii">
+    <div class="ii-col">
+      <div class="ba-h" style="color:var(--taupe);">What it isn't</div>
+      <div class="ii-li"><span>✕</span>Another planner you'll abandon in a week.</div>
+      <div class="ii-li"><span>✕</span>Toxic positivity that ignores how tired you are.</div>
+      <div class="ii-li"><span>✕</span>"Just manage your time better."</div>
+      <div class="ii-li"><span>✕</span>200 journal prompts you'll fill out twice.</div>
+      <div class="ii-li"><span>✕</span>One more thing to feel behind on.</div>
+    </div>
+    <div class="ii-col" style="border-color:rgba(208,133,96,0.35);">
+      <div class="ba-h" style="color:var(--terra);">What it is</div>
+      <div class="ii-li"><span class="accent">✓</span>A simple system built by a nurse who's lived it.</div>
+      <div class="ii-li"><span class="accent">✓</span>Permission to ease up — with a real plan for how.</div>
+      <div class="ii-li"><span class="accent">✓</span>What to actually do on a Red, Yellow, or Green day.</div>
+      <div class="ii-li"><span class="accent">✓</span>Read in an afternoon. Lean on for life.</div>
+      <div class="ii-li"><span class="accent">✓</span>The kindness you give everyone else — finally turned inward.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE METHOD -->
+<section><div class="wrap">
+  <p class="label">Inside the method</p>
+  <h2>Your capacity has a <em>color</em> today.</h2>
+  <div class="callout" style="padding:8px 18px;">
+    <div class="day"><div class="day-dot" style="background:var(--red);"></div><div><div class="day-t">Red Day · 0–35%</div><div class="day-d">Critically low. Not the day to push — the day to stabilize. Survive, simplify, protect your energy.</div></div></div>
+    <div class="day"><div class="day-dot" style="background:var(--yellow);"></div><div><div class="day-t">Yellow Day · 36–70%</div><div class="day-d">Enough to function, not unlimited. Make steady progress while protecting tomorrow.</div></div></div>
+    <div class="day"><div class="day-dot" style="background:var(--green);"></div><div><div class="day-t">Green Day · 71–100%</div><div class="day-d">Resourced and capable. The day to plan, build, and grow — without spending tomorrow's energy.</div></div></div>
+    <div class="day"><div class="day-dot" style="background:var(--terra);"></div><div><div class="day-t">The 28-Day Reset</div><div class="day-d">One small, doable step a day — matched to your capacity — that rebuilds your energy and self-trust over a month.</div></div></div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section style="background:var(--bg2);"><div class="wrap">
+  <div class="about">
+    <div class="ava">V</div>
+    <div class="serif" style="font-size:24px;font-weight:600;">Meet Vanessa</div>
+    <div style="font-size:12px;letter-spacing:1px;color:var(--taupe);margin-bottom:16px;">NURSE · MOTHER · FOUNDER</div>
+    <p style="font-size:15px;color:var(--creamd);max-width:520px;margin:0 auto;">I'm a nurse and a mom of two little ones. After my second baby, I hit a kind of exhausted I couldn't explain — up all night, running on empty all day, and shaming myself for not keeping up. I built the Capacity Method to stop fighting reality and start working with it. I'm not on the other side telling you I've got it all figured out. I'm in it with you — using this exact system to find my way back.</p>
+    <p class="quote" style="font-size:26px;color:var(--terra);margin-top:18px;">“I wrote this for the woman I was in my hardest season.”</p>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section><div class="wrap">
+  <p class="label">A few questions</p>
+  <h2>Before you <em>unlock it.</em></h2>
+  <div class="faq-item"><div class="faq-q">What do I actually get, and how?</div><div class="faq-a">Four beautifully designed guides, the 28-Day Capacity Reset, and access to the Capacity Method app — your daily check-in and capacity trends. Everything lives in one place you log into. Instant access the moment you buy.</div></div>
+  <div class="faq-item"><div class="faq-q">When do I get access?</div><div class="faq-a">Right away. Create your account with the same email you check out with, and the Library unlocks for you.</div></div>
+  <div class="faq-item"><div class="faq-q">Can't I just get this from your free videos?</div><div class="faq-a">The videos are the doorway. The Library is the whole system — the full protocols, the 28-day reset, and the daily tool that actually helps you do it, not just understand it.</div></div>
+  <div class="faq-item"><div class="faq-q">What if it's not for me?</div><div class="faq-a">Try it. If it isn't right for you, request a refund within 14 days.</div></div>
+  <div class="faq-item"><div class="faq-q">How long does it take?</div><div class="faq-a">You can read the guides in an afternoon. The reset is 28 small daily steps. And the daily check-in takes about a minute.</div></div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final"><div class="wrap">
+  <h2 style="margin-bottom:6px;">You can keep running on empty and calling it your fault.</h2>
+  <p class="quote">Or you can finally be kind to yourself — on purpose.</p>
+  <a class="btn btn-lg" href="https://new-ray-wellness.myshopify.com/products/the-capacity-method-library" style="max-width:360px;">Unlock the Library · <span class="strike" style="font-size:15px;color:#1a140f;opacity:.55;">$145</span> $47</a>
+  <div class="trust"><span>Instant access</span><span>14-day refund</span><span>Created by Vanessa Parkin, RN</span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="script" style="font-size:30px;color:var(--cream);">New Ray</div>
+  <div style="margin-top:6px;">The Capacity Method · © 2026 New Ray Wellness</div>
+</div></footer>
+
+</body>
+</html>
